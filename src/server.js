@@ -17,6 +17,9 @@ const paymentRoutes = require('./routes/paymentRoutes');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Trust first reverse proxy hop (e.g. Nginx / Cloudflare) for accurate client IP rate limiting
+app.set('trust proxy', 1);
+
 // ── Core Middleware ──────────────────────────────────────────
 app.use(cors());
 
