@@ -3,7 +3,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
-const rateLimit = require('express-rate-limit');
+const { rateLimit } = require('express-rate-limit');
 const { initializeDatabase } = require('./config/db');
 const { restoreAllSessions } = require('./services/whatsappService');
 

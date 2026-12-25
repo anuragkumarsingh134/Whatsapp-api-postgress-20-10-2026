@@ -96,7 +96,6 @@ async function createSession(deviceId) {
             creds: state.creds,
             keys: makeCacheableSignalKeyStore(state.keys, logger),
         },
-        printQRInTerminal: false,
         generateHighQualityLinkPreview: false,
     });
 
