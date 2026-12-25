@@ -134,11 +134,12 @@ async function sendText(req, res) {
  *   - apiKey {string} (required): User API key
  *   - number {string} (required): Destination phone number or Group JID
  *   - url {string} (required): Remote HTTPS URL pointing to the PDF document
- *   - fileName {string} (required): Desired file name for the attachment
+ *   - fileName {string} (optional): Desired file name for the attachment (defaults to 'document.pdf')
+ *   - caption {string} (optional): Optional caption text for the document
  */
 async function sendFile(req, res) {
     try {
-        const { number, url, fileName } = req.query;
+        const { number, url, fileName, caption } = req.query;
         const deviceId = req.device.device_id;
         const userId = req.apiUser.id;
 
@@ -151,9 +152,8 @@ async function sendFile(req, res) {
             return res.status(400).json({ success: false, messageId: null, status: 'failed', error: 'File URL must be a valid HTTPS URL' });
         }
 
-        if (!fileName || fileName.trim().length === 0) {
-            return res.status(400).json({ success: false, messageId: null, status: 'failed', error: 'Missing fileName parameter' });
-        }
+        const cleanFileName = (typeof fileName === 'string' && fileName.trim().length > 0) ? fileName.trim() : undefined;
+        const cleanCaption = (typeof caption === 'string' && caption.trim().length > 0) ? caption.trim() : undefined;
 
         const user = await checkAndResetDailyCounter(userId, req.apiUser);
         const quota = checkMessageQuota(user);
@@ -163,7 +163,7 @@ async function sendFile(req, res) {
 
         const cleanRecipient = normalizeRecipient(number);
 
-        const result = await whatsappService.sendFileMessage(deviceId, cleanRecipient, url, fileName.trim());
+        const result = await whatsappService.sendFileMessage(deviceId, cleanRecipient, url, cleanFileName, cleanCaption);
 
         await incrementMessageCounter(userId);
 

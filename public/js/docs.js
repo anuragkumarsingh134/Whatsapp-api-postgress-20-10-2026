@@ -147,7 +147,8 @@ function renderDocs() {
                     { n: 'apiKey', r: true, q: true },
                     { n: 'number', r: true, q: true },
                     { n: 'url', r: true, q: true },
-                    { n: 'fileName', r: true, q: true }
+                    { n: 'fileName', r: false, q: true },
+                    { n: 'caption', r: false, q: true }
                 ],
                 bodyType: 'none',
                 example: `${base}/api/messages/send-file?deviceId=918919007019&apiKey=${key}&number=918919007019&url=https://pdf.domain.com/file.pdf&fileName=file.pdf`,

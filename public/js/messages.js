@@ -39,6 +39,7 @@ async function handleSendFile(e) {
     const number = normalizePhoneNumber(rawNumber);
     const url = document.getElementById('fileUrl').value;
     const fileName = document.getElementById('fileName').value;
+    const caption = document.getElementById('fileCaption').value;
 
     if (!user?.apiKey) {
         toast('Generate an API key first (API Key section)', 'error');
@@ -51,7 +52,9 @@ async function handleSendFile(e) {
     }
 
     try {
-        const params = new URLSearchParams({ deviceId, apiKey: user.apiKey, number, url, fileName });
+        const params = new URLSearchParams({ deviceId, apiKey: user.apiKey, number, url });
+        if (fileName.trim()) params.append('fileName', fileName.trim());
+        if (caption.trim()) params.append('caption', caption.trim());
         const res = await fetch(`${API}/api/messages/send-file?${params}`);
         const data = await res.json();
 
@@ -61,6 +64,7 @@ async function handleSendFile(e) {
         toast(`PDF sent! ID: ${data.messageId}`, 'success');
         document.getElementById('fileUrl').value = '';
         document.getElementById('fileName').value = '';
+        document.getElementById('fileCaption').value = '';
     } catch (err) {
         toast(err.message, 'error');
     }

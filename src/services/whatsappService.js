@@ -216,10 +216,11 @@ async function sendTextMessage(deviceId, number, message) {
  * @param {string} deviceId - Connected device ID
  * @param {string} number - Recipient phone number or Group JID
  * @param {string} url - HTTPS URL pointing to the PDF document
- * @param {string} fileName - Destination document file name
+ * @param {string} [fileName] - Optional destination document file name (defaults to 'document.pdf')
+ * @param {string} [caption] - Optional caption for the document
  * @returns {Promise<{ messageId: string, status: string }>}
  */
-async function sendFileMessage(deviceId, number, url, fileName) {
+async function sendFileMessage(deviceId, number, url, fileName, caption) {
     const socket = sessionManager.getSession(deviceId);
     if (!socket) {
         throw new Error('Session not found or not connected');
@@ -233,7 +234,7 @@ async function sendFileMessage(deviceId, number, url, fileName) {
         document: fileBuffer,
         mimetype: 'application/pdf',
         fileName: finalFileName,
-        caption: finalFileName,
+        ...(caption ? { caption } : {}),
     });
 
     await dbRun(
