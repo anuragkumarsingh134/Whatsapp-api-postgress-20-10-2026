@@ -225,7 +225,7 @@ GET /api/messages/send-text?deviceId=YOUR_DEVICE_ID&apiKey=YOUR_API_KEY&number=R
 
 #### Send File / PDF Document
 ```http
-GET /api/messages/send-file?deviceId=YOUR_DEVICE_ID&apiKey=YOUR_API_KEY&number=RECIPIENT_NUMBER&url=https://example.com/invoice.pdf&fileName=Invoice.pdf
+GET /api/messages/send-file?deviceId=YOUR_DEVICE_ID&apiKey=YOUR_API_KEY&number=RECIPIENT_NUMBER&url=https://pdfobject.com/pdf/sample.pdf&fileName=sample.pdf
 ```
 
 ---

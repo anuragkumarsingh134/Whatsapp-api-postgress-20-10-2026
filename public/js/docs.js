@@ -151,7 +151,7 @@ function renderDocs() {
                     { n: 'caption', r: false, q: true }
                 ],
                 bodyType: 'none',
-                example: `${base}/api/messages/send-file?deviceId=918919007019&apiKey=${key}&number=918919007019&url=https://pdf.domain.com/file.pdf&fileName=file.pdf`,
+                example: `${base}/api/messages/send-file?deviceId=918919007019&apiKey=${key}&number=918919007019&url=https://pdfobject.com/pdf/sample.pdf&fileName=file.pdf`,
                 exampleLabel: 'full url',
                 response: `{\n  "success": true,\n  "messageId": "XYZ98765",\n  "status": "sent",\n  "error": null\n}`
             },
@@ -166,7 +166,7 @@ function renderDocs() {
                     { n: 'caption', r: false, q: true }
                 ],
                 bodyType: 'none',
-                example: `${base}/api/messages/send-image?deviceId=918919007019&apiKey=${key}&number=918919007019&url=https://domain.com/img.jpg&caption=Hello`,
+                example: `${base}/api/messages/send-image?deviceId=918919007019&apiKey=${key}&number=918919007019&url=https://www.ricoh-imaging.co.jp/resources/english/products/gr-4/ex/img/ex-pic01.jpg&caption=Hello`,
                 exampleLabel: 'full url',
                 response: `{\n  "success": true,\n  "messageId": "IMG12345",\n  "status": "sent",\n  "error": null\n}`
             },
