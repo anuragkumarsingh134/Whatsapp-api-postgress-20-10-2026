@@ -40,6 +40,25 @@ CREATE TABLE IF NOT EXISTS messages (
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+-- Safe migration: ensure messages.message_type CHECK constraint allows 'image'
+DO $$
+DECLARE
+    r RECORD;
+BEGIN
+    FOR r IN
+        SELECT conname
+        FROM pg_constraint
+        WHERE conrelid = 'messages'::regclass
+          AND contype = 'c'
+          AND pg_get_constraintdef(oid) LIKE '%message_type%'
+    LOOP
+        EXECUTE format('ALTER TABLE messages DROP CONSTRAINT %I', r.conname);
+    END LOOP;
+    ALTER TABLE messages
+        ADD CONSTRAINT messages_message_type_check
+        CHECK (message_type IN ('text', 'file', 'image'));
+END $$;
+
 -- 4. Subscription Plans Table
 CREATE TABLE IF NOT EXISTS plans (
     id SERIAL PRIMARY KEY,
